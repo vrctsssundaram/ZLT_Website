@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the static Zepto Logic website with shared layouts and navigation."""
 
+from hashlib import sha256
 from html import escape
 import json
 import re
@@ -12,7 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://zeptologic.com"
 COMPANY = "Zepto Logic Technologies Private Limited"
 EMAIL = "info@zeptologic.com"
-RELEASE = "20261124"
+ASSET_VERSIONS = {
+    extension: sha256((ROOT / "assets" / f"site-v31.{extension}").read_bytes()).hexdigest()[:12]
+    for extension in ("css", "js")
+}
 LEGACY_SOLUTIONS = {"applications", "research"}
 STAGING_PREFIX = "/ZLT_Website/"
 UTILITY = {"404", "enquiry-received", "privacy", "terms"}
@@ -179,8 +183,8 @@ def write_page(slug, title, description, body, contact=True):
     <link rel="icon" href="assets/brand/favicon-32.png">
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site-v31.css?v={RELEASE}{"-logo" if slug == "index" else ""}">
-    <script defer src="assets/site-v31.js?v={RELEASE}"></script>
+    <link rel="stylesheet" href="assets/site-v31.css?v={ASSET_VERSIONS['css']}">
+    <script defer src="assets/site-v31.js?v={ASSET_VERSIONS['js']}"></script>
     {schema}
 </head>
 <body id="top" class="page-{slug}">
@@ -861,3 +865,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
