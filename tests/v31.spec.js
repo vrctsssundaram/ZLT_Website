@@ -91,7 +91,13 @@ test("application search and enquiry context", async ({ page }) => {
 test("reduced motion and homepage links", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(base + "/");
-    await expect(page.locator("h1")).toContainText("Chip design");
+    await expect(page.locator("h1")).toContainText("Design the chip.");
+    const projects = page.locator("#engineering-projects");
+    await expect(projects.getByText(/The proposed ZEPTONODE/)).toBeVisible();
+    await projects.getByRole("button", { name: "Ethernet security" }).click();
+    await expect(projects.getByText(/Our FPGA work/)).toBeVisible();
+    await projects.getByRole("button", { name: "Power electronics" }).click();
+    await expect(projects.getByText(/Our DC–DC converter/)).toBeVisible();
     await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
     await page.getByRole("link", { name: "Explore services", exact: true }).click();
     await expect(page).toHaveURL(/#section-2$/);

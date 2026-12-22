@@ -4,15 +4,15 @@
 SERVICES = (
     (
         "rtl-design-services", "Chip architecture & RTL design", "chip",
-        "Turn a specification into digital logic, from block design and interfaces to integration.",
+        "Define interfaces, clock domains and data flow. Get synthesizable RTL ready for integration.",
     ),
     (
         "verification-coverage-closure", "Design verification", "check",
-        "Check that the design behaves as expected with simulation, debugging and coverage reviews.",
+        "Trace requirements to tests, reproduce failures and identify which corner cases still need coverage.",
     ),
     (
         "fpga-prototyping-services", "FPGA prototyping", "board",
-        "Run your design on reprogrammable hardware to check interfaces, timing and behaviour.",
+        "Map RTL to a target board, check timing and exercise interfaces with real traffic.",
     ),
     (
         "consultancy", "Engineering consultancy", "compass",

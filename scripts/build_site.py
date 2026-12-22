@@ -300,8 +300,8 @@ def write_home():
             <div class="hero-layout">
                 <div class="hero-copy">
                     <p class="eyebrow"><span></span> Semiconductor engineering · Coimbatore, India</p>
-                    <h1>Chip design,<br>from concept<br><em>to prototype.</em></h1>
-                    <p class="lead">We help teams worldwide design digital chips, verify their behaviour and test them on reprogrammable FPGA hardware.</p>
+                    <h1>Design the chip.<br><em>Test it on FPGA.</em></h1>
+                    <p class="lead">We turn specifications into RTL, find gaps in verification and test real interfaces on FPGA hardware before you commit to silicon.</p>
                     <div class="actions">
                         {link("Discuss a project", "contact.html")}
                         {link("Explore services", "#section-2", "button button-outline", "down")}
@@ -324,11 +324,26 @@ def write_home():
         '<span id="section-2" class="anchor-alias"></span>'
         + heading(
             "Engineering services",
-            "Bring us a specification, a design that needs testing or a block you need running on hardware.",
+            "Start with the design decision in front of you.",
             link("View all services", "services.html", "text-link"),
         )
         + service_cards(SERVICES[:3]),
         anchor="introduction",
+    )
+    body += section(
+        '<p class="eyebrow">In development · December 2026</p>'
+        + heading("Inside our engineering projects")
+        + choice_explorer("project-stages", "Engineering project", (
+            ("Industrial gateway", "board", "Read machine data without changing controller settings",
+             "The proposed ZEPTONODE-SX gateway would connect existing Modbus equipment to a monitoring network. The design limits access to approved readers and registers, and blocks write requests.",
+             "Explore industrial systems", "solutions.html#industrial"),
+            ("Ethernet security", "chip", "Filter traffic at the Ethernet port",
+             "Our FPGA work examines how a Layer 2 filter handles unexpected address changes, VLAN traffic and bursts of packets. Testing on a board lets us check which frames pass and which are dropped.",
+             "Explore networking", "solutions.html#networks"),
+            ("Power electronics", "compass", "Match the power supply to the board",
+             "Our DC–DC converter programme covers isolated modules and non-isolated regulators. For a new design, the starting points are the input range, output rails, load and isolation requirements.",
+             "Discuss your power requirements", "contact.html"),
+        )), "section-soft", "engineering-projects",
     )
     selected = ("compute", "security", "edge-ai", "industrial", "networks", "instrumentation")
     areas = "".join(
@@ -337,8 +352,8 @@ def write_home():
     )
     body += section(f"""<div class="split">
         <div>
-            <h2>Where we can help</h2>
-            <p class="section-lead">Find examples of the hardware design, testing and integration work you can discuss with our team.</p>
+            <h2>What are you building?</h2>
+            <p class="section-lead">Explore design and test examples for your industry, from packet processing in network equipment to sensor interfaces in industrial systems.</p>
             {link("Explore solutions", "solutions.html", "button button-outline")}
         </div>
         <div class="application-links">{areas}</div>
@@ -376,7 +391,7 @@ def choice_explorer(key, label, choices):
 def write_services():
     body = hero(
         "Semiconductor engineering services",
-        "Get help defining a digital chip, building and testing its logic, or bringing a design up on FPGA hardware.",
+        "Choose a project stage to see what we can design, verify or demonstrate on your board.",
         label="Services",
         actions=link("Discuss a project", "contact.html")
         + link("See engineering services", "#engineering-services", "button button-outline", "down"),
@@ -434,7 +449,7 @@ def write_details():
 def write_solutions():
     body = hero(
         "Semiconductor solutions",
-        "Find where our hardware engineering fits your product, or work with us to take a research idea into hardware.",
+        "Search by product, interface or industry. Each example connects a hardware problem to the engineering work involved.",
         label="Solutions",
         actions=link("Explore application areas", "#application-search-section", "button", "down")
         + link("Explore research collaboration", "#research", "button button-outline", "down"),
