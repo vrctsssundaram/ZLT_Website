@@ -165,7 +165,7 @@ function setupEnquiry() {
         return Object.hasOwn(contexts[key], value) ? contexts[key][value] : "";
     };
     const context = contextValue("area") || contextValue("model") || contextValue("service")
-        || (enquiryType === "meeting" ? "Introductory meeting" : "");
+        || (enquiryType === "ip" ? "Introductory IP discussion" : enquiryType === "meeting" ? "Introductory meeting" : "");
 
     if (Object.hasOwn(contexts.types, enquiryType)) projectType.value = contexts.types[enquiryType];
     else if (params.get("model") === "collaboration") projectType.value = "Project collaboration";
@@ -175,6 +175,29 @@ function setupEnquiry() {
     if (context) {
         contextLine.textContent = `Enquiry topic: ${context}`;
         contextLine.hidden = false;
+    }
+
+    // Help the visitor write a qualified request without adding required fields,
+    // collecting extra information, or changing the existing endpoint contract.
+    const prompts = {
+        ip: ["Function or interface needed", "Target architecture or platform", "Evaluation questions (no source files)"],
+        "rtl-design-services": ["Function and interfaces", "Timing or resource constraints", "Current design stage"],
+        "verification-coverage-closure": ["Specification or behaviours to check", "Verification environment", "Coverage gaps or observed failures"],
+        "fpga-prototyping-services": ["Target FPGA or board", "Interfaces and constraints", "Validation goals"],
+        "ip-quality-audit": ["Block function and interfaces", "Integration constraints", "Evaluation and acceptance criteria"],
+        research: ["Research objective", "Current feasibility stage", "Expected evaluation method"],
+        meeting: ["Discussion topic", "Time zone", "Preferred time windows"]
+    };
+    const guide = document.getElementById("brief-guide");
+    const promptList = document.getElementById("brief-prompts");
+    const promptKey = enquiryType === "ip" ? "ip" : params.get("service") || enquiryType;
+    if (Object.hasOwn(prompts, promptKey)) {
+        for (const prompt of prompts[promptKey]) {
+            const item = document.createElement("li");
+            item.textContent = prompt;
+            promptList.append(item);
+        }
+        guide.hidden = false;
     }
 
     function readEnquiry() {

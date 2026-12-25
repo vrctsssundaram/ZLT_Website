@@ -156,7 +156,7 @@ test("unconfirmed delivery preserves input and offers email", async ({ page }) =
 test("accessibility on primary pages", async ({ page }) => {
     test.setTimeout(120000);
     for (const file of [
-        "index.html", "services.html", "rtl-design-services.html", "solutions.html", "about.html", "engagement-models.html", "contact.html", "careers.html",
+        "index.html", "services.html", "rtl-design-services.html", "solutions.html", "products.html", "about.html", "engagement-models.html", "contact.html", "careers.html",
     ]) {
         await page.goto(base + "/" + file);
         const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
@@ -195,4 +195,30 @@ test("saved Solutions links and page-specific explorers", async ({ page }) => {
     await collaboration.click();
     await expect(collaboration).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("link", {name: "Explore partnerships"})).toHaveAttribute("href", "ecosystem.html");
+});
+
+test("introductory IP journey preserves commercial boundaries and enquiry context", async ({ page }) => {
+    await page.goto(base + "/");
+    await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "IP enquiries", exact: true }).click();
+    await expect(page).toHaveURL(/products\.html$/);
+    await expect(page.getByRole("heading", { name: "Explore semiconductor IP" })).toBeVisible();
+    await expect(page.getByText(/not a product availability statement/)).toBeVisible();
+    await page.getByRole("link", { name: "Discuss an IP requirement" }).click();
+    await expect(page.locator("#projectType")).toHaveValue("Schedule a meeting");
+    await expect(page.locator("#enquiry-context")).toContainText("Introductory IP discussion");
+    await expect(page.locator("#brief-guide")).toBeVisible();
+    await expect(page.locator("#brief-prompts")).toContainText("Evaluation questions (no source files)");
+
+    let submitted;
+    await page.route("**/functions/v1/website-enquiry", async route => {
+        submitted = route.request().postDataJSON();
+        await route.fulfill({ status: 200, json: { ok: true, enquiry_id: "mock-ip-test" } });
+    });
+    await fillForm(page);
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.locator("#form-status")).toHaveClass("success");
+    expect(submitted.route_context).toBe("Introductory IP discussion");
+    expect(submitted.project_type).toBe("Schedule a meeting");
+    expect(submitted.selected_ip).toBe("");
+    expect(submitted.technical_requirement).toContain("intercepted");
 });
