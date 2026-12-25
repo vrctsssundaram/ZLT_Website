@@ -965,10 +965,10 @@ textarea { display: block; resize: vertical; }
 .card-grid > .card:nth-child(3n+2) { border-top-color: #008881; }
 .card-grid > .card:nth-child(3n) { border-top-color: #eb9636; }
 .card-grid > .card .card-icons::before {
-    content: counter(service,decimal-leading-zero);
+    content: none;
     font-weight: 800; color: var(--blue-ink); letter-spacing: .08em;
 }
-.card-grid .icon-tile { margin-right: auto; margin-left: .8rem; }
+.card-grid .icon-tile { margin-right: auto; }
 #engineering-projects .eyebrow { color: #006567; margin-bottom: .65rem; }
 #engineering-projects .choice-results { background: white; border-radius: var(--radius); }
 #engineering-projects .choice-controls button[aria-pressed=true] { background: #00618a; color: white; }
@@ -977,4 +977,38 @@ textarea { display: block; resize: vertical; }
 @media(max-width: 800px) {
     .home-hero h1 { font-size: clamp(1.85rem,10.5vw,4rem); }
     .hero-image { width: min(60vw,16rem); }
+}
+
+
+/* IP enquiry journey — distinct editorial treatment within the existing brand system. */
+.page-products .subhero {
+    background: radial-gradient(ellipse at 90% 15%, #c8e8ed, transparent 60%),
+                linear-gradient(120deg, #effaf8, #f3f9fe 74%);
+}
+.ip-hero-panel {
+    align-self: center;
+    border: 1px solid #8bb5c6;
+    border-radius: 1rem;
+    background: #fff;
+    padding: clamp(1rem, 3vw, 2rem);
+    box-shadow: 0 12px 32px #174c6a14;
+}
+.ip-panel-title { color: var(--blue-ink); font-weight: 800; font-size: 1.05rem; }
+.ip-hero-panel ul { list-style: none; padding: 0; margin: .65rem 0 0; }
+.ip-hero-panel li { display:flex; align-items:center; gap:.8rem; padding:.85rem 0; border-top:1px solid var(--line); }
+.ip-hero-panel li > .icon { font-size:1.6rem; color:var(--ocean); }
+.ip-hero-panel li span { min-width:0; }
+.ip-hero-panel strong, .ip-hero-panel small { display:block; overflow-wrap:anywhere; }
+.ip-hero-panel small { color:var(--muted); font-size:.86rem; }
+.ip-step-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.ip-step-grid article { padding:clamp(1rem,2.3vw,1.75rem); background:var(--soft); border:1px solid var(--line); border-radius:var(--radius); }
+.ip-step-grid h3 { margin:.9rem 0 .45rem; }
+.ip-step-grid p { color:var(--muted); }
+.ip-boundary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.5rem; align-items:center; }
+.ip-boundary p { margin-top:.65rem; max-width:64ch; }
+.brief-guide { margin:.75rem 0 .2rem; padding:.65rem .85rem; border:1px solid #b1cbd9; border-radius:.55rem; background:#e6f3f8; color:#163d54; font-size:.86rem; }
+.brief-guide ul { margin:.3rem 0 0; padding-left:1.2rem; }
+@media (max-width: 55rem) {
+    .ip-step-grid, .ip-boundary { grid-template-columns:minmax(0,1fr); }
+    .ip-boundary .button { justify-self:start; }
 }

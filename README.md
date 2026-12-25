@@ -20,6 +20,10 @@ To run the browser suite locally, install dependencies with `npm ci` and `npx pl
 
 The Solutions page combines application areas and applied research. The previous Applications and Research URLs forward to it and provide direct links when JavaScript is disabled.
 
+## Introductory IP enquiries
+
+The IP enquiries page uses the existing /products/ production route and introduces a non-confidential requirement discussion only. It does not publish an inventory, assert production qualification, grant source access, or offer licence terms. The existing contact contract is preserved; contextual prompts are informational only.
+
 ## Contact form
 
 The form uses the existing Supabase Edge Function and payload. Application, service and engagement links pass the visitor's selected topic to Contact. A confirmed success clears the form. An unconfirmed delivery keeps the visitor's details and offers an email link. Visitors browsing without JavaScript can use the email address on Contact. Browser tests intercept submission requests.

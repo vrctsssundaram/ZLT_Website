@@ -94,6 +94,7 @@ def navigation(current):
             <nav id="primary-nav" aria-label="Primary navigation">
                 {group("services", "Services", [*SERVICE_LINKS, ("engagement-models", "Ways to work with us")])}
                 {nav_link("solutions", "Solutions", current in GROUPS["research"])}
+                {nav_link("products", "IP enquiries")}
                 {group("about", "Company", COMPANY_LINKS[1:])}
                 {nav_link("careers", "Careers")}
             </nav>
@@ -115,6 +116,7 @@ def footer():
             <div><h2>Engineering</h2>
                 <a href="services.html">Services</a>
                 <a href="solutions.html">Solutions</a>
+                <a href="products.html">IP enquiries</a>
                 <a href="engagement-models.html">Ways to work with us</a>
             </div>
             <div><h2>Company</h2>
@@ -292,7 +294,7 @@ def write_home():
     shortcuts = [
         ("Design & verification", "services.html", "chip"),
         ("FPGA prototypes", "fpga-prototyping-services.html", "board"),
-        ("Engineering reviews", "consultancy.html", "compass"),
+        ("IP evaluation", "products.html", "layers"),
         ("Research partnerships", "solutions.html#research", "orbit"),
     ]
     quick_links = "".join(
@@ -416,8 +418,8 @@ def write_services():
     body += section(
         heading("Specialist engineering", "Explore more specific requirements in digital arithmetic, security or distributed teams.")
         + '<div class="card-grid">'
-        + card("Floating-point & digital IP", "floating-point-ip.html", "layers",
-               "Discuss arithmetic blocks, data formats and hardware interfaces.")
+        + card("Explore an IP requirement", "products.html", "layers",
+               "Start an introductory discussion about a design block, its interfaces and evaluation needs.")
         + card("Cryptographic hardware", "cryptographic-hardware-acceleration.html", "shield",
                "Discuss digital design, integration or prototype evaluation for security hardware.")
         + card("Work with a team in India", "semiconductor-design-partner-india.html", "network",
@@ -429,6 +431,52 @@ def write_services():
         "Digital chip architecture and RTL design, simulation and verification, FPGA prototypes, engineering consultancy and semiconductor IP integration.",
         body,
     )
+
+
+def write_products():
+    aside = f"""<div class="ip-hero-panel">
+        <p class="ip-panel-title">Start with your requirement</p>
+        <ul>
+            <li>{icon("chip")} <span><strong>Function</strong><small>The block or interface you need</small></span></li>
+            <li>{icon("layers")} <span><strong>Integration</strong><small>Target architecture and constraints</small></span></li>
+            <li>{icon("check")} <span><strong>Evaluation</strong><small>Evidence needed for your decision</small></span></li>
+        </ul>
+    </div>"""
+    body = hero(
+        "Explore semiconductor IP",
+        "Start an introductory conversation about design blocks, interface requirements and how an evaluation might fit your project.",
+        label="IP enquiries",
+        actions=link("Discuss an IP requirement", "contact.html?type=ip")
+        + link("Explore IP review", "ip-quality-audit.html", "button button-outline"),
+        aside=aside,
+    )
+    body += section(
+        heading("How an introductory discussion works")
+        + '<div class="ip-step-grid">'
+        + "".join(f'<article><span class="icon-tile">{icon(symbol)}</span><h3>{escape(title)}</h3><p>{escape(detail)}</p></article>'
+                  for symbol, title, detail in (
+            ("compass", "Define the requirement", "Identify the function, interface, target technology and intended application."),
+            ("layers", "Discuss integration fit", "Review your high-level constraints and discuss what information would be needed for a technical assessment."),
+            ("check", "Agree evaluation questions", "Identify relevant tests, documentation and acceptance criteria; confirm the appropriate next step."),
+        )) + "</div>",
+        anchor="evaluation-process",
+    )
+    body += section(
+        f"""<div class="ip-boundary"><div><h2>Start with a non-confidential brief.</h2>
+        <p>This page is an invitation to discuss requirements, not a product availability statement, licence offer or production qualification claim. Source material and detailed evaluation information are subject to separate review and agreement.</p></div>
+        {link("Request an introductory call", "contact.html?type=ip")}</div>""",
+        "section-ink", "introductory-discussion",
+    )
+    body += section(
+        heading("Related engineering capabilities")
+        + '<div class="card-grid">'
+        + card("IP review & integration", "ip-quality-audit.html", "layers", "Discuss how to evaluate reusable blocks and plan integration.")
+        + card("Floating-point & digital IP", "floating-point-ip.html", "chip", "Discuss arithmetic blocks, formats and interfaces.")
+        + card("Design verification", "verification-coverage-closure.html", "check", "Discuss verification plans, testbenches and review criteria.")
+        + "</div>", "section-soft",
+    )
+    write_page("products", "Semiconductor IP enquiries",
+               "Start an introductory semiconductor IP requirement and integration discussion with Zepto Logic Technologies.", body, contact=False)
 
 
 def write_details():
@@ -688,6 +736,7 @@ def write_contact():
     )
     types = {
         "meeting": "Schedule a meeting",
+        "ip": "Schedule a meeting",
         "research": "Research collaboration",
         "partnership": "Supplier / partnership discussion",
     }
@@ -752,6 +801,7 @@ def write_contact():
                         <textarea id="description" name="description" rows="5" minlength="40" maxlength="6000"
                             aria-describedby="description-help" required></textarea>
                         <p class="field-note" id="description-help">At least 40 characters. Keep your first message non-confidential.</p>
+                        <div class="brief-guide" id="brief-guide" hidden><strong>Helpful details for this topic</strong><ul id="brief-prompts"></ul></div>
                     </div>
                     <div class="hp-field" aria-hidden="true">
                         <label for="website">Website</label>
@@ -839,6 +889,7 @@ def write_other_pages():
 def main():
     write_home()
     write_services()
+    write_products()
     write_details()
     write_solutions()
     write_legacy_solutions()
